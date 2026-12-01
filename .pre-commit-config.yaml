@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/doublify/pre-commit-rust
-    rev: eeee35a89e69d5772bdee97db1a6a898467b686e  # frozen: v1.0
+    rev: eeee35a89e69d5772bdee97db1a6a898467b686e # frozen: v1.0
     hooks:
       # - id: fmt
       - id: clippy
@@ -9,27 +9,27 @@ repos:
   # Implement fmt by hand since above hook seems to have problems recognizing the Rust edition.
   - repo: local
     hooks:
-    - id: fmt
-      name: fmt
-      language: system
-      entry: cargo fmt --all
-      files: \.rs$
-      pass_filenames: false
+      - id: fmt
+        name: fmt
+        language: system
+        entry: cargo fmt --all
+        files: \.rs$
+        pass_filenames: false
   - repo: https://github.com/jorisroovers/gitlint
-    rev: acc9d9de6369b76d22cb4167029d2035e8730b98  # frozen: v0.19.1
+    rev: acc9d9de6369b76d22cb4167029d2035e8730b98 # frozen: v0.19.1
     hooks:
       - id: gitlint
   - repo: https://github.com/crate-ci/typos
-    rev: b859c0df7f391deba73030f79b957e62b4d81dc6  # frozen: varcon-core-v5.0.7
+    rev: b859c0df7f391deba73030f79b957e62b4d81dc6 # frozen: varcon-core-v5.0.7
     hooks:
       - id: typos
         exclude: "vscode/package-lock.json"
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47  # frozen: v0.50.1
+    rev: bf6d1792b8bc7f6cc93f10cc27735a4cb0c38e47 # frozen: v0.50.1
     hooks:
       - id: markdownlint-fix
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
     hooks:
       - id: trailing-whitespace
         exclude: "^tests/Baseline"
@@ -38,11 +38,11 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
   - repo: https://github.com/rhysd/actionlint
-    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # frozen: v1.7.12
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
     hooks:
       - id: actionlint
   - repo: https://github.com/biomejs/pre-commit
-    rev: e5f293b7668ac8bfeb2c4bc6740affc40b4f51e1  # frozen: v2.6.2
+    rev: 32d5a0d7e11fdd020784e4cd64ed53d3cfe81e72 # frozen: v2.6.8
     hooks:
       - id: biome-format
       - id: biome-lint

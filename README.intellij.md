@@ -20,7 +20,7 @@ For information on building from source, refer to the [main README](README.md).
 1. Open your JetBrains IDE
 2. Go to Plugins -> Marketplace
 3. Search for and install
-[LSP4IJ](https://plugins.jetbrains.com/plugin/23257-lsp4ij) by RedHat
+   [LSP4IJ](https://plugins.jetbrains.com/plugin/23257-lsp4ij) by RedHat
 4. Restart IDE
 
 For more information, visit the [LSP4IJ plugin

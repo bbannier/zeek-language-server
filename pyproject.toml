@@ -1,6 +1,6 @@
 [project]
 name = "zeek-language-server"
-version = "0.78.0"
+version = "0.78.1"
 license-files = ["LICENSE"]
 readme = "README.md"
 

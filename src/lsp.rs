@@ -2179,17 +2179,23 @@ mod semantic_tokens {
         let zeek_config = highlight_config(ZEEK)?;
 
         for event in tree_sitter_highlight::Highlighter::new()
-            .highlight(&zeek_config, source.as_bytes(), None, |lang| match lang {
-                BTEST => Some(&btest_config),
-                PRINTF => Some(&printf_config),
-                REGEX => Some(&regex_config),
-                RST => Some(&rst_config),
-                SH => Some(&sh_config),
-                _ => {
-                    error!("cannot highlight unknown language {lang}");
-                    None
-                }
-            })
+            .highlight(
+                &zeek_config,
+                source.as_bytes(),
+                None,
+                None,
+                |lang| match lang {
+                    BTEST => Some(&btest_config),
+                    PRINTF => Some(&printf_config),
+                    REGEX => Some(&regex_config),
+                    RST => Some(&rst_config),
+                    SH => Some(&sh_config),
+                    _ => {
+                        error!("cannot highlight unknown language {lang}");
+                        None
+                    }
+                },
+            )
             .map_err(|e| {
                 error!("failed to highlight source: {e}");
                 Error::internal_error()

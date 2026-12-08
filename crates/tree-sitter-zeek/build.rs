@@ -64,6 +64,7 @@ fn main() {
         None,
         true,
         tree_sitter_generate::OptLevel::default(),
+        &mut Vec::new(),
     )
     .expect("could not generate parser");
 

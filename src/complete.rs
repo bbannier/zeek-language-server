@@ -59,7 +59,7 @@ fn find_ancestor<'a>(
 /// must be the `id` child that is the declaration's name. For incomplete
 /// declarations tree-sitter produces an `ERROR` node with the keyword as an
 /// anonymous sibling preceding the marker.
-fn completing_decl_name(marker: tree_sitter::Node<'_>) -> Option<&'static str> {
+fn completing_decl_name(marker: tree_sitter::Node<'_>) -> Option<&str> {
     let parent = marker.parent()?;
 
     // Complete declaration: marker is the name `id` directly under the decl node.
@@ -101,11 +101,11 @@ pub(crate) fn source_up_to(source: &str, position: Position) -> &str {
 enum CompletionKind<'a> {
     FieldAccess { stem: Node<'a> },
     Load,
-    DeclName { kind: &'static str },
+    DeclName { kind: &'a str },
     General,
 }
 
-fn classify<'a>(marker: tree_sitter::Node<'_>, root: Node<'a>) -> CompletionKind<'a> {
+fn classify<'a>(marker: tree_sitter::Node<'a>, root: Node<'a>) -> CompletionKind<'a> {
     if let Some(fa) = find_ancestor(marker, |n| {
         matches!(n.kind(), "field_access" | "field_check")
     }) && let Some(stem) = fa.named_child(0).and_then(|s| {
